@@ -13,6 +13,18 @@ const N = 100;
 const cars = generateCars(N);
 let bestCar = cars[0];
 
+// start every new generation from the saved best brain:
+// car 0 keeps it unchanged, the rest get slightly mutated copies
+const savedBrain = loadBrain();
+if(savedBrain){
+    for(let i = 0; i < cars.length; i++){
+        cars[i].brain = JSON.parse(savedBrain);
+        if(i != 0){
+            NeuralNetwork.mutate(cars[i].brain, 0.1);
+        }
+    }
+}
+
 const traffic = [
     new Car(road.getLaneCenter(1), -100, 30, 50, "DUMMY", 2),
     new Car(road.getLaneCenter(0), -300, 30, 50, "DUMMY", 2),
@@ -24,6 +36,28 @@ const traffic = [
 ];
 
 animate();
+
+function save(){
+    try{
+        localStorage.setItem("bestBrain", JSON.stringify(bestCar.brain));
+    }catch(e){
+        alert("Could not save the brain in this browser.");
+    }
+}
+
+function discard(){
+    try{
+        localStorage.removeItem("bestBrain");
+    }catch(e){}
+}
+
+function loadBrain(){
+    try{
+        return localStorage.getItem("bestBrain");
+    }catch(e){
+        return null;
+    }
+}
 
 function generateCars(N){
     const cars = [];
