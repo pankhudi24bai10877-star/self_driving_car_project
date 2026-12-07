@@ -45,3 +45,8 @@ The saved brain is kept in the browser's `localStorage`.
 | `network.js` | Neural network, feed-forward and mutation |
 | `visualizer.js` | Network drawing |
 | `utils.js` | `lerp`, segment intersection, polygon intersection, colors |
+
+## Credits
+
+Based on the course [*Self-Driving Car with JavaScript*](https://www.youtube.com/watch?v=Rs_rAxEsAvI) by Dr. Radu Mariescu-Istodor (freeCodeCamp).
+The car sprite (`car.png`) comes from the course's [source code](https://github.com/gniziemazity/Self-driving-car), © 2022 Radu Mariescu-Istodor, MIT License.
