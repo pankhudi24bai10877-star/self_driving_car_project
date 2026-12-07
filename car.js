@@ -137,7 +137,7 @@ class Car{
        
     }
 
-    draw(ctx, color){
+    draw(ctx, color, drawSensor = false){
         ctx.fillStyle = this.damaged ? "gray" : color;
 
         ctx.beginPath();
@@ -147,7 +147,7 @@ class Car{
         }
         ctx.fill();
 
-        if(this.sensor){
+        if(this.sensor && drawSensor){
             this.sensor.draw(ctx);
         }
     }
