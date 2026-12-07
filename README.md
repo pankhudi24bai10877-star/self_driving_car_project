@@ -1,5 +1,7 @@
 # Self-Driving Car (Vanilla JavaScript)
 
+**[▶ Live demo](https://pankhudi24bai10877-star.github.io/self_driving_car_project/)**
+
 ![Simulation screenshot](screenshot.png)
 
 A self-driving car simulation built from scratch with plain JavaScript and the HTML5 Canvas: no libraries and no ML frameworks.
