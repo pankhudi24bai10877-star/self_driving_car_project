@@ -1,11 +1,19 @@
 class Controls {
-    constructor(){
+    constructor(type){
         this.forward = false;
         this.left = false;
         this.right = false;
         this.reverse = false;
 
-        this.#addKeyboardListeners();
+        switch(type){
+            case "KEYS":
+                this.#addKeyboardListeners();
+                break;
+            case "DUMMY":
+                // traffic cars just drive straight ahead
+                this.forward = true;
+                break;
+        }
     }
 
     #addKeyboardListeners(){
@@ -16,7 +24,7 @@ class Controls {
                     break;
                 case "ArrowRight":
                     this.right = true;
-                    break; // ✅ FIXED
+                    break;
                 case "ArrowUp":
                     this.forward = true;
                     break;
