@@ -15,7 +15,8 @@ let bestCar = cars[0];
 
 // start every new generation from the saved best brain:
 // car 0 keeps it unchanged, the rest get slightly mutated copies
-const savedBrain = loadBrain();
+// (falls back to the pre-trained brain shipped with the project)
+const savedBrain = loadBrain() || JSON.stringify(TRAINED_BRAIN);
 if(savedBrain){
     for(let i = 0; i < cars.length; i++){
         cars[i].brain = JSON.parse(savedBrain);
